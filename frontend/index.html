@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crelon Internship Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/frontend/style.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>Crelon Assistant</h1>
+          <p>Internship + Startup Guide</p>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn btn-primary full">+ New Chat</button>
+
+      <section class="panel">
+        <h2>Quick Actions</h2>
+        <div class="chip-wrap">
+          <button class="chip" data-message="I want internships in marketing">Find Internships</button>
+          <button class="chip" data-message="Suggest skills for finance student">Skill Suggestions</button>
+          <button class="chip" data-message="How do I apply for an internship?">Platform FAQ</button>
+          <button class="chip" data-message="Find candidates for react and communication">Startup Matching</button>
+          <button class="chip" data-message="help">Help Menu</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>API Status</h2>
+        <p id="healthBox">Checking backend...</p>
+      </section>
+    </aside>
+
+    <section class="chat-area">
+      <header class="topbar">
+        <div>
+          <h2>Crelon Internship Assistant</h2>
+          <p id="statusLine">Ready to help students and startups.</p>
+        </div>
+        <button id="loadFaqBtn" class="btn btn-secondary">Load FAQs</button>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="chatForm" class="composer">
+        <input
+          id="messageInput"
+          type="text"
+          maxlength="800"
+          placeholder="Ask about internships, skills, startup matching, or platform help..."
+          required
+        />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <template id="messageTemplate">
+    <article class="msg">
+      <div class="meta"></div>
+      <div class="bubble"></div>
+    </article>
+  </template>
+
+  <script src="/frontend/app.js"></script>
+</body>
+</html>
+
